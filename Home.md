@@ -284,3 +284,184 @@ int main() {
 - *k는 포인터 k가 가리키는 곳의 값=> 100
 - -> 출력: 100 100
 
+## 코드 4( 앰퍼샌드<&>와 에스테리크<*>)..(1)
+```c
+#include <stdio.h>
+int main() {
+	char c = 10;  // c라는 문자형 변수에 10을 저장 
+	double d = 5.6; // d라는 실수형 변수에 5.6 저장 
+
+	char* p1 = &c; // c의 주소를 p1포인터에 저장 
+	double* p2 = &d; // d의 주소를 p2포인터에 저장 
+
+	printf("%d %g\n", c, d); // c값 10, d값 5.6 출력 
+	printf("%p %p\n", p1, p2); // p1, p2가 가리키는 주소 출력 
+	printf("%p %p\n", &c, &d); // c,d의 주소출력 
+} 
+```
+
+
+### 결과 
+```c
+10 5.6
+00000076162FFA74 00000076162FFA98
+00000076162FFA74 00000076162FFA98
+```
+
+### 설명 
+- char*타입 포인터 p1
+- double*타입 포인터 p2
+- 둘 다 변수 주소를 저장해서 출력하고 있음 
+
+## 코드 4..(2)
+```c
+#include <stdio.h>
+int main() {
+	char c = 10; // c에 10 저장
+	double d = 5.6; // d에 5.6 저장
+
+	char* p1 = &c; //p1이 c의 주소를 가리킴 
+	double* p2 = &d; //p2가 d의 주소를 가리킴 
+
+	printf("%d %g\n", c, d); //c와 d의 값을 출력 
+	printf("%d %g\n", *p1, *p2); // 포인터를 통해 c,d의 값을 출력
+	printf("%d %g\n", *&c, *&d); //&로 주소를 얻고 *로 다시 값을 꺼내서 출력(결국 원래 값과 같음) 
+}
+```
+
+### 결과 
+```c
+10 5.6
+10 5.6
+10 5.6
+```
+
+### 설명 
+- c, *p1, *p2 는 모두 같은 값 
+- d, *p2, *&d도 모두 같은 값 
+
+## 코드 4..(3) 
+```c
+#include <stdio.h>
+int main() {
+	int n = 10; //n이라는 int 변수에 10을 저장 
+	int* p = &n; // 포인터p가 n의 주소를 가리킴
+	int** pp = &p; // 이중 포인터pp가 p의 주소를 가리킴 
+
+	printf("%d %d %d\n", n, *p,**pp); //n-> 10, *p가 가리키는 값-> n-> 10
+	printf("%p %p %p\n", &n,&*p, &**pp); // 
+	printf("%p %p %p\n", &n, p, *pp);
+}
+```
+
+### 결과 
+```c
+10 10 10
+000000611D0FFCF4 000000611D0FFCF4 000000611D0FFCF4
+000000611D0FFCF4 000000611D0FFCF4 000000611D0FFCF4
+```
+### 설명 
+- 
+
+
+
+
+## 포인터 예시 과제 
+예시 1
+```c
+#include<stdio.h> 
+
+int main() 
+{
+ int n= 10; 
+ int* p = &n; 
+
+printf("%d\n", n);
+printf("%d\n", *p); 
+
+*p = 30; 
+
+printf("%d\n", n);
+}
+```
+
+예시 2
+```c
+include<stdio.h> 
+void Increment(int* p) 
+{
+ *p= *p +1;
+}
+int main()
+{
+int n = 33;
+
+printf("data : %d\n", n); 
+Increment(&n); 
+printf("data : %d\n", n);
+}
+```
+
+예시 3
+```c
+#include<stdio.h> 
+int main()
+{
+char c= 3; 
+double d = 9.9;
+
+char* p1 = &c; 
+double* p2 = &d; 
+
+printf("%d %g\n", c, d);
+printf("%p %p\n", p1, p2);
+printf("%p %p\n", &c, &d); 
+}
+```
+
+예시 4
+```c
+#include<stdio.h> 
+int main()
+{
+
+int n = 18; 
+int *p = &n;
+int **pp = &p;
+
+printf(" %d %d % d\n", n, *p, **pp);
+printf(" %p %p %p\n", &n, &*p, &**pp); 
+printf(" %p %p %p\n", &n, p, *pp);
+}
+``` 
+
+
+예시 5 
+```c
+#include<stdio.h> 
+int main()
+{
+double d;
+double d2 = 13.33; 
+double* pd; 
+double**ppd;
+
+d= 4.44; 
+pd = &d2; 
+ppd= &pd; 
+
+printf("%g %g %g\n", d, *pd, **ppd); // **ppd-> 이중 포인터 ppd
+}
+```
+
+### 설명 
+```
+- %f : 항상 소수점 형식으로 출력 ex) 12345.678900 
+- %e : 항상 지수형(과학적 표기)으로 출력 ex) 1.23456
+- %g : 알아서 간결하게 선택, float나 double타입의 실수값을 출력할 때 쓰는 형식 지정자
+```        
+
+예시 6
+```c
+
+
